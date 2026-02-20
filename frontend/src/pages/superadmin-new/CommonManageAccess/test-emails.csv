@@ -1,0 +1,11 @@
+Name,Email,Department,Role
+John Doe,john.doe@example.com,IT,Developer
+Sarah Johnson,sarah.johnson@techcorp.com,HR,Manager
+Mike Wilson,mike.wilson@university.edu,Education,Professor
+Lisa Chen,lisa.chen@company.org,Marketing,Director
+David Brown,david.brown@school.edu,Administration,Principal
+Jane Smith,jane.smith@test.com,Finance,Analyst
+Bob Jones,bob.jones@demo.org,Operations,Supervisor
+Alice Cooper,alice.cooper@sample.net,Sales,Representative
+Tom Wilson,invalid-email-format,IT,Support
+Mary Davis,mary.davis@example.com,Legal,Counsel

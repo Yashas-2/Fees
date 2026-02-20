@@ -1,0 +1,10 @@
+john.doe@example.com
+sarah.johnson@techcorp.com
+mike.wilson@university.edu
+lisa.chen@company.org
+david.brown@school.edu
+test@invalid.format
+jane.smith@test.com; bob.jones@demo.org
+alice.cooper@sample.net, mary.davis@example.com
+admin@company.com
+support@helpdesk.org

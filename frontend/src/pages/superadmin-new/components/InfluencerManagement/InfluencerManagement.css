@@ -1,0 +1,59 @@
+/* InfluencerManagement Component Styles */
+
+/* Main Container */
+.influencer-management {
+  height: 100%;
+  width: 100%;
+}
+
+/* Ensure single scroll container */
+.influencer-management > div {
+  height: 100%;
+}
+
+/* Component transitions */
+.component-transition {
+  transition: all 300ms ease-in-out;
+}
+
+/* Loading states */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 16rem;
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+  border-radius: 50%;
+  height: 3rem;
+  width: 3rem;
+  border-bottom: 2px solid #2563eb;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Error states */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 16rem;
+  color: #dc2626;
+}
+
+.error-message {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.error-description {
+  font-size: 0.875rem;
+  color: #6b7280;
+}

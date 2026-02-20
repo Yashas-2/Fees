@@ -1,0 +1,267 @@
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.spinner-circle {
+  position: relative;
+  display: inline-block;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.spinner-dot {
+  position: absolute;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Size variants */
+.loading-spinner.sm .spinner-circle {
+  width: 20px;
+  height: 20px;
+  border: 2px solid;
+}
+
+.loading-spinner.sm .spinner-dot {
+  width: 4px;
+  height: 4px;
+  top: 6px;
+  left: 6px;
+}
+
+.loading-spinner.md .spinner-circle {
+  width: 32px;
+  height: 32px;
+  border: 3px solid;
+}
+
+.loading-spinner.md .spinner-dot {
+  width: 6px;
+  height: 6px;
+  top: 10px;
+  left: 10px;
+}
+
+.loading-spinner.lg .spinner-circle {
+  width: 48px;
+  height: 48px;
+  border: 4px solid;
+}
+
+.loading-spinner.lg .spinner-dot {
+  width: 8px;
+  height: 8px;
+  top: 16px;
+  left: 16px;
+}
+
+.loading-spinner.xl .spinner-circle {
+  width: 64px;
+  height: 64px;
+  border: 5px solid;
+}
+
+.loading-spinner.xl .spinner-dot {
+  width: 10px;
+  height: 10px;
+  top: 22px;
+  left: 22px;
+}
+
+/* Color variants */
+.loading-spinner.primary .spinner-circle {
+  border-color: #e5e7eb;
+  border-top-color: #7c3aed;
+}
+
+.loading-spinner.primary .spinner-dot {
+  background: #7c3aed;
+}
+
+.loading-spinner.secondary .spinner-circle {
+  border-color: #e5e7eb;
+  border-top-color: #059669;
+}
+
+.loading-spinner.secondary .spinner-dot {
+  background: #059669;
+}
+
+.loading-spinner.white .spinner-circle {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+}
+
+.loading-spinner.white .spinner-dot {
+  background: white;
+}
+
+.loading-spinner.gray .spinner-circle {
+  border-color: #f3f4f6;
+  border-top-color: #6b7280;
+}
+
+.loading-spinner.gray .spinner-dot {
+  background: #6b7280;
+}
+
+.spinner-text {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+  text-align: center;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+}
+
+/* AI Loading Specific Styles */
+.ai-loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.ai-brain-icon {
+  font-size: 48px;
+  animation: brainPulse 2s ease-in-out infinite;
+}
+
+.ai-spinner .spinner-text {
+  background: linear-gradient(45deg, #7c3aed, #3b82f6, #059669);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease-in-out infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.ai-loading-dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.ai-loading-dots span {
+  width: 8px;
+  height: 8px;
+  background: #7c3aed;
+  border-radius: 50%;
+  animation: dotBounce 1.4s ease-in-out infinite both;
+}
+
+.ai-loading-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.ai-loading-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+/* Animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes brainPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes dotBounce {
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Auto-save indicator variant */
+.auto-save-spinner {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.auto-save-spinner .spinner-text {
+  font-size: 12px;
+  color: #059669;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .ai-loading-container {
+    padding: 16px;
+  }
+
+  .ai-brain-icon {
+    font-size: 36px;
+  }
+
+  .auto-save-spinner {
+    top: 10px;
+    right: 10px;
+    padding: 6px 10px;
+  }
+}

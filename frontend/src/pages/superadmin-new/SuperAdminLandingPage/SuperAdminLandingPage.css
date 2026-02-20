@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Sidebar and Main Layout */
+.app-container {
+  @apply bg-gray-50 min-h-screen relative;
+}
+
+/* Mobile Header Styles */
+.mobile-header {
+  @apply fixed top-0 left-0 right-0 z-50 lg:hidden bg-white border-b border-gray-200 px-4 h-16 flex items-center justify-between shadow-sm;
+}
+
+.mobile-menu-btn {
+  @apply p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 transition-colors;
+}
+
+.mobile-header-brand {
+  @apply flex items-center gap-2;
+}
+
+.mobile-header-title {
+  @apply text-base font-semibold text-gray-900;
+}
+
+.mobile-logout-btn {
+  @apply p-2 rounded-lg text-gray-600 hover:text-red-600 hover:bg-red-50 transition-colors;
+}
+
+/* Layout Container */
+.layout-container {
+  @apply relative flex h-screen overflow-hidden;
+  padding-top: 64px; /* Height of mobile header */
+}
+
+@screen lg {
+  .layout-container {
+    padding-top: 0;
+  }
+}
+
+/* Sidebar Container */
+.sidebar-container {
+  @apply fixed lg:relative z-40 h-[calc(100%-64px)] lg:h-full transition-all duration-300 ease-in-out;
+}
+
+/* Main Content */
+.main-content {
+  @apply flex-1 overflow-auto transition-all duration-300 ease-in-out relative;
+  height: calc(100vh - 64px);
+}
+
+@screen lg {
+  .main-content {
+    height: 100vh;
+  }
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+  @apply fixed inset-0 bg-black/50 z-30 lg:hidden;
+}
+
+/* Sidebar States */
+.sidebar-open {
+  @apply translate-x-0;
+}
+
+.sidebar-closed {
+  @apply -translate-x-full lg:translate-x-0;
+}
+
+.sidebar-expanded {
+  @apply w-[280px];
+}
+
+.sidebar-collapsed {
+  @apply w-[80px];
+}
+
+/* Main Content States */
+.main-content-expanded {
+  @apply lg:ml-[280px];
+}
+
+.main-content-collapsed {
+  @apply lg:ml-[80px];
+}
+
+/* Transitions */
+.sidebar-container,
+.main-content {
+  @apply transition-all duration-300 ease-in-out;
+}

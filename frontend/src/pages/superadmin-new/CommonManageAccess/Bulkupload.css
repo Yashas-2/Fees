@@ -1,0 +1,7 @@
+
+@media (max-width: 470px) {
+.make-this-visible-only-when-large-screen{
+    display: none;
+    
+}
+}

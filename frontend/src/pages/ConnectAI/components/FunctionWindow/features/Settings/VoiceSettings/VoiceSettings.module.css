@@ -1,0 +1,310 @@
+/* Simple Voice Settings - Clean & Professional */
+.voiceSettingsSection {
+  padding: 0;
+  margin: 0;
+}
+
+/* Section Header - Expandable */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #fafafa;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.sectionHeader:hover {
+  background: #f0f0f0;
+  border-color: #d0d7de;
+}
+
+.sectionInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sectionIcon {
+  font-size: 20px;
+  color: #666;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #24292f;
+  margin: 0;
+}
+
+.expandArrow {
+  color: #656d76;
+}
+
+.arrow {
+  font-size: 12px;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.arrow.expanded {
+  transform: rotate(180deg);
+}
+
+/* Expanded Content */
+.expandedContent {
+  padding: 20px;
+  border: 1px solid #e1e5e9;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: #ffffff;
+}
+
+/* Setting Groups */
+.settingGroup {
+  margin-bottom: 24px;
+}
+
+.settingGroup:last-child {
+  margin-bottom: 0;
+}
+
+.settingLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #24292f;
+  margin-bottom: 8px;
+}
+
+/* Voice Dropdown */
+.voiceDropdown {
+  position: relative;
+}
+
+.voiceSearchInput {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.voiceSearchInput:focus {
+  outline: none;
+  border-color: #0969da;
+  box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.1);
+}
+
+.voiceList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  margin-top: 4px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.voiceOption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #f6f8fa;
+  transition: background-color 0.2s ease;
+}
+
+.voiceOption:hover {
+  background: #f6f8fa;
+}
+
+.voiceOption.selected {
+  background: #e6f3ff;
+  border-color: #0969da;
+}
+
+.voiceOption:last-child {
+  border-bottom: none;
+}
+
+.voiceName {
+  font-size: 14px;
+  color: #24292f;
+  font-weight: 500;
+}
+
+.voiceLang {
+  font-size: 12px;
+  color: #656d76;
+}
+
+.selectedVoiceInfo {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #e6f3ff;
+  border: 1px solid #b6e3ff;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #0969da;
+}
+
+/* Swiper Controls */
+.swiperContainer {
+  margin-top: 8px;
+}
+
+.swiper {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e1e5e9;
+  border-radius: 3px;
+  outline: none;
+  transition: background 0.2s ease;
+}
+
+.swiper:hover {
+  background: #d0d7de;
+}
+
+.swiper::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #0969da;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.swiper::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.swiper::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #0969da;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.swiperLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #656d76;
+}
+
+/* Test Button */
+.testButton {
+  padding: 10px 20px;
+  background: #0969da;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.testButton:hover:not(:disabled) {
+  background: #0860ca;
+}
+
+.testButton:disabled {
+  background: #8c959f;
+  cursor: not-allowed;
+}
+
+/* Action Buttons */
+.actionButtons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e1e5e9;
+}
+
+.cancelButton {
+  padding: 8px 16px;
+  background: #f6f8fa;
+  color: #24292f;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+.cancelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.applyButton {
+  padding: 8px 16px;
+  background: #1f883d;
+  color: white;
+  border: 1px solid #1f883d;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.applyButton:hover:not(:disabled) {
+  background: #1a7f37;
+}
+
+.applyButton:disabled {
+  background: #8c959f;
+  border-color: #8c959f;
+  cursor: not-allowed;
+}
+
+.applyButton.hasChanges {
+  background: #1f883d;
+  border-color: #1f883d;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .expandedContent {
+    padding: 16px;
+  }
+  
+  .actionButtons {
+    flex-direction: column;
+  }
+  
+  .cancelButton,
+  .applyButton {
+    width: 100%;
+  }
+}

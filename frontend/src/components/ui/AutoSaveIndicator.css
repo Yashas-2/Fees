@@ -1,0 +1,248 @@
+.auto-save-indicator {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-size: 12px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.auto-save-indicator.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Position variants */
+.auto-save-indicator.top-right {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
+.auto-save-indicator.top-left {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+}
+
+.auto-save-indicator.bottom-right {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+.auto-save-indicator.bottom-left {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+}
+
+.auto-save-indicator.inline {
+  position: relative;
+  display: inline-flex;
+  margin: 0;
+}
+
+.indicator-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-icon {
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.status-icon.saved {
+  background: #10b981;
+  color: white;
+  font-size: 10px;
+}
+
+.status-icon.error {
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+}
+
+.status-text {
+  font-weight: 500;
+  color: #374151;
+}
+
+.last-saved {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.last-saved-text {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.error-details {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #fee2e2;
+}
+
+.error-text {
+  color: #dc2626;
+  font-size: 11px;
+}
+
+/* Status-specific styling */
+.auto-save-indicator.saving {
+  border-color: #7c3aed;
+  background: #faf5ff;
+}
+
+.auto-save-indicator.saving .status-text {
+  color: #7c3aed;
+}
+
+.auto-save-indicator.saved {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.auto-save-indicator.saved .status-text {
+  color: #059669;
+}
+
+.auto-save-indicator.error {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.auto-save-indicator.error .status-text {
+  color: #dc2626;
+}
+
+/* Animation for saving state */
+.auto-save-indicator.saving .indicator-content {
+  animation: savingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes savingPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Success animation */
+.auto-save-indicator.saved {
+  animation: successBounce 0.5s ease-out;
+}
+
+@keyframes successBounce {
+  0% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Error animation */
+.auto-save-indicator.error {
+  animation: errorShake 0.5s ease-in-out;
+}
+
+@keyframes errorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .auto-save-indicator.top-right,
+  .auto-save-indicator.top-left {
+    top: 10px;
+  }
+
+  .auto-save-indicator.top-right,
+  .auto-save-indicator.bottom-right {
+    right: 10px;
+  }
+
+  .auto-save-indicator.top-left,
+  .auto-save-indicator.bottom-left {
+    left: 10px;
+  }
+
+  .auto-save-indicator.bottom-right,
+  .auto-save-indicator.bottom-left {
+    bottom: 10px;
+  }
+
+  .auto-save-indicator {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .indicator-content {
+    gap: 6px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .auto-save-indicator {
+    background: #1f2937;
+    border-color: #374151;
+    color: #f9fafb;
+  }
+
+  .status-text {
+    color: #e5e7eb;
+  }
+
+  .last-saved-text {
+    color: #9ca3af;
+  }
+
+  .auto-save-indicator.saving {
+    background: #2d1b69;
+    border-color: #7c3aed;
+  }
+
+  .auto-save-indicator.saved {
+    background: #064e3b;
+    border-color: #10b981;
+  }
+
+  .auto-save-indicator.error {
+    background: #7f1d1d;
+    border-color: #ef4444;
+  }
+}

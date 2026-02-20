@@ -1,0 +1,180 @@
+/* Enhanced Table Actions Dropdown Styles */
+
+/* Row highlighting when dropdown is open */
+.dropdown-active-row {
+  background-color: #eff6ff !important;
+  border-left: 3px solid #3b82f6 !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1) !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth transitions for row highlighting */
+tr {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Enhanced dropdown content scrollbar styling for flex layout */
+.dropdown-content {
+  display: flex;
+  flex-direction: column;
+  max-height: 400px;
+}
+
+.dropdown-content .flex-1.overflow-y-auto {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f8fafc;
+  scroll-behavior: smooth;
+}
+
+.dropdown-content .flex-1.overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-content .flex-1.overflow-y-auto::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 3px;
+  margin: 2px 0;
+}
+
+.dropdown-content .flex-1.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-content .flex-1.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Force scrollbar visibility */
+.dropdown-content .flex-1.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #cbd5e1 !important;
+}
+
+/* Fallback for older scrollbar class */
+.dropdown-scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+  overflow-y: auto !important;
+  max-height: 12rem !important;
+}
+
+/* Enhanced dropdown menu animations */
+.dropdown-menu-enhanced {
+  animation: dropdown-slide-in 0.2s ease-out;
+  transform-origin: top;
+}
+
+@keyframes dropdown-slide-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.95) translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+/* Enhanced action item hover effects */
+.action-item-enhanced {
+  position: relative;
+  overflow: hidden;
+}
+
+.action-item-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.action-item-enhanced:hover::before {
+  left: 100%;
+}
+
+/* Position indicator pulse animation */
+@keyframes position-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.position-indicator {
+  animation: position-pulse 2s infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dropdown-active-row {
+    border-left-width: 2px !important;
+  }
+  
+  /* Make dropdown full width on mobile */
+  .dropdown-menu-mobile {
+    width: calc(100vw - 2rem);
+    left: 1rem !important;
+    right: 1rem !important;
+    max-width: none !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .dropdown-active-row {
+    background-color: #1e3a8a !important;
+    border-left-color: #60a5fa !important;
+    box-shadow: 0 2px 8px rgba(96, 165, 250, 0.1) !important;
+  }
+  
+  .dropdown-content .flex-1.overflow-y-auto {
+    scrollbar-color: #64748b #334155;
+  }
+  
+  .dropdown-content .flex-1.overflow-y-auto::-webkit-scrollbar-track {
+    background: #334155;
+  }
+  
+  .dropdown-content .flex-1.overflow-y-auto::-webkit-scrollbar-thumb {
+    background: #64748b !important;
+  }
+  
+  .dropdown-content .flex-1.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+  
+  .dropdown-scrollable {
+    scrollbar-color: #64748b #334155;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .dropdown-active-row {
+    border-left-width: 4px !important;
+    background-color: highlight !important;
+    color: highlighttext !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-active-row,
+  tr,
+  .dropdown-menu-enhanced,
+  .action-item-enhanced::before,
+  .position-indicator {
+    transition: none !important;
+    animation: none !important;
+  }
+}

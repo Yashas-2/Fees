@@ -1,0 +1,429 @@
+/* AudioSettings.module.css - Modern Audio Settings Interface */
+
+.audioSettings {
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f1f3f4;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.voiceCount {
+  font-size: 0.85rem;
+  color: #6c757d;
+  background: #f8f9fa;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+/* Setting Groups */
+.settingGroup {
+  margin-bottom: 24px;
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* Checkbox Styling */
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #333;
+  position: relative;
+}
+
+.checkbox {
+  opacity: 0;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+}
+
+.checkmark {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: transparent;
+  transition: all 0.2s ease;
+}
+
+.checkbox:checked + .checkmark {
+  background: #4f7cff;
+  border-color: #4f7cff;
+  color: white;
+}
+
+.checkboxLabel:hover .checkmark {
+  border-color: #4f7cff;
+}
+
+.detectedLanguage {
+  font-size: 0.85rem;
+  color: #28a745;
+  margin-top: 4px;
+  padding: 4px 8px;
+  background: rgba(40, 167, 69, 0.1);
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Expression Settings */
+.expressionSettings {
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(79, 124, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(79, 124, 255, 0.15);
+}
+
+.emotionPreview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.emotionLabel {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #666;
+}
+
+.emotionExample {
+  font-size: 0.8rem;
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+}
+
+/* Voice Selection */
+.voiceSelect {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.voiceSelect:focus {
+  outline: none;
+  border-color: #4f7cff;
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.1);
+}
+
+.voiceSelect:hover {
+  border-color: #ced4da;
+}
+
+.loading {
+  padding: 12px 16px;
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* Slider Controls */
+.sliderContainer {
+  position: relative;
+}
+
+.slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e9ecef;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4f7cff;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  background: #3d6ae0;
+  transform: scale(1.1);
+}
+
+.slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4f7cff;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sliderLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+/* Action Buttons */
+.actionButtons {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  justify-content: center;
+}
+
+.actionBtn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 100px;
+}
+
+.testBtn {
+  background: linear-gradient(135deg, #4f7cff 0%, #6b9eff 100%);
+  color: white;
+}
+
+.testBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3d6ae0 0%, #5a8de0 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(79, 124, 255, 0.3);
+}
+
+.testBtn:disabled {
+  background: #ced4da;
+  color: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.resetBtn {
+  background: linear-gradient(135deg, #fd7e14 0%, #ff8c42 100%);
+  color: white;
+}
+
+.resetBtn:hover {
+  background: linear-gradient(135deg, #e8630c 0%, #e8630c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(253, 126, 20, 0.3);
+}
+
+.doneBtn {
+  background: #f8f9fa;
+  color: #495057;
+  border: 2px solid #e9ecef;
+}
+
+.doneBtn:hover {
+  background: #e9ecef;
+  border-color: #ced4da;
+}
+
+/* Voice Info */
+.voiceInfo {
+  margin-top: 24px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #4f7cff;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.infoRow:last-child {
+  margin-bottom: 0;
+}
+
+.infoLabel {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.infoValue {
+  font-size: 0.85rem;
+  color: #333;
+  font-weight: 400;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .audioSettings {
+    padding: 16px;
+    margin: 0 8px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .voiceCount {
+    align-self: flex-end;
+  }
+  
+  .actionButtons {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .actionBtn {
+    width: 100%;
+  }
+  
+  .infoRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .audioSettings {
+    background: #2d2d2d;
+    color: #e9ecef;
+  }
+  
+  .title {
+    color: #e9ecef;
+  }
+  
+  .label {
+    color: #e9ecef;
+  }
+  
+  .voiceSelect {
+    background: #404040;
+    border-color: #555;
+    color: #e9ecef;
+  }
+  
+  .slider {
+    background: #555;
+  }
+  
+  .loading {
+    background: #404040;
+    color: #aaa;
+  }
+  
+  .voiceInfo {
+    background: #404040;
+    border-left-color: #4f7cff;
+  }
+  
+  .checkmark {
+    border-color: #555;
+  }
+  
+  .doneBtn {
+    background: #404040;
+    color: #e9ecef;
+    border-color: #555;
+  }
+  
+  .doneBtn:hover {
+    background: #555;
+    border-color: #666;
+  }
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detectedLanguage {
+  animation: slideIn 0.3s ease;
+}
+
+.voiceInfo {
+  animation: slideIn 0.3s ease;
+}
+
+/* Focus styles for accessibility */
+.actionBtn:focus,
+.voiceSelect:focus,
+.slider:focus {
+  outline: 2px solid #4f7cff;
+  outline-offset: 2px;
+}
+
+.checkboxLabel:focus-within .checkmark {
+  outline: 2px solid #4f7cff;
+  outline-offset: 2px;
+}

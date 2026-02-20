@@ -1,0 +1,853 @@
+/* ChatFeature.module.css - Modern Conversation Interface with Teams-like Flow */
+
+.chatFeatureContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #f5f5f5;
+  position: relative;
+}
+
+/* Mode Indicator */
+.modeIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #e8f0fe;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.modeIndicator.meeting {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+.modeIndicator.connectAI {
+  background-color: #e8f0fe;
+  color: #1f2937;
+}
+
+.modeIcon {
+  font-size: 16px;
+}
+
+.modeLabel {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.aiStatus {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+
+.aiStatus.active {
+  background-color: #10b981;
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+.aiStatus.inactive {
+  background-color: #6b7280;
+  color: white;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* System Voice Capture Control */
+.captureControl {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #374151;
+  font-weight: 500;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #059669;
+  cursor: pointer;
+}
+
+.checkboxText {
+  user-select: none;
+  font-size: 0.8rem;
+}
+
+.checkboxLabel:hover .checkboxText {
+  color: #059669;
+}
+
+/* Language Detection Indicator */
+.languageIndicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 6px;
+  font-size: 11px;
+  margin-left: 12px;
+}
+
+.languageIcon {
+  font-size: 14px;
+}
+
+.languageText {
+  color: #3b82f6;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+/* Chat Messages Area - Teams-like flow: older messages at top, newer at bottom */
+.chatMessages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px 8px 16px; /* Reduced bottom padding */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(to bottom, #f5f5f5, #fafafa);
+  /* Auto-scroll to bottom behavior */
+  scroll-behavior: smooth;
+  /* Ensure messages flow from top to bottom with newest at bottom */
+  justify-content: flex-start;
+}
+
+/* Ensure the container grows with content and always shows newest messages at bottom */
+.chatMessages > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Conversation Status Area - Between messages and input */
+.conversationStatusArea {
+  padding: 8px 16px;
+  background: rgba(248, 249, 250, 0.95);
+  border-top: 1px solid #e9ecef;
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* Message Bubble Containers */
+.messageBubbleContainer {
+  display: flex;
+  max-width: 85%;
+  margin-bottom: 8px;
+}
+
+/* Self messages (current user) - appear on right side */
+.messageBubbleContainer.selfMessage {
+  align-self: flex-end;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+/* Other users and AI messages - appear on left side */
+.messageBubbleContainer.otherMessage {
+  align-self: flex-start;
+  justify-content: flex-start;
+  margin-right: auto;
+}
+
+/* Legacy classes for backward compatibility */
+.messageBubbleContainer.userMessage {
+  align-self: flex-end;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.messageBubbleContainer.aiMessage {
+  align-self: flex-start;
+  justify-content: flex-start;
+  margin-right: auto;
+}
+
+/* Message Bubbles */
+.messageBubble {
+  padding: 12px 16px;
+  border-radius: 18px;
+  max-width: 100%;
+  word-wrap: break-word;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* User Message Bubbles */
+.messageBubble.user,
+.messageBubble.speech {
+  background: linear-gradient(135deg, #4f7cff 0%, #6b9eff 100%);
+  color: white;
+  border-bottom-right-radius: 4px;
+  margin-left: auto;
+}
+
+/* AI Message Bubbles */
+.messageBubble.ai {
+  background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 50%, #6c5ce7 100%);
+  color: white;
+  border-bottom-left-radius: 4px;
+  margin-right: auto;
+  transition: all 0.3s ease;
+}
+
+/* Enhanced Self vs Other Message Styling */
+/* Self user messages (current user) - Blue theme, right aligned */
+.selfMessage .messageBubble {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+  color: white !important;
+  border-bottom-right-radius: 4px !important;
+  margin-left: auto;
+}
+
+/* Other user speech/text messages - Light theme, left aligned */
+.otherMessage .messageBubble.speech,
+.otherMessage .messageBubble.text {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+  color: #333 !important;
+  border-bottom-left-radius: 4px !important;
+  border: 1px solid #dee2e6;
+  margin-right: auto;
+}
+
+/* Other user AI messages keep purple theme */
+.otherMessage .messageBubble.ai {
+  background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 50%, #6c5ce7 100%) !important;
+  color: white !important;
+  border-bottom-left-radius: 4px !important;
+  margin-right: auto;
+}
+
+/* Speaking Animation */
+.messageBubble.speaking {
+  animation: speakingPulse 1.5s infinite ease-in-out;
+  box-shadow: 0 0 15px rgba(108, 92, 231, 0.6);
+}
+
+@keyframes speakingPulse {
+  0% {
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(108, 92, 231, 0.8);
+    transform: scale(1.02);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.6);
+  }
+}
+
+/* System Message Bubbles */
+.messageBubble.system {
+  background: #e9ecef;
+  color: #495057;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  margin: 0 auto;
+  max-width: 60%;
+}
+
+/* AI Message Header */
+.aiInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.aiAvatar {
+  font-size: 16px;
+}
+
+.aiName {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.confidenceBadge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.emotionBadge {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  margin-left: 4px;
+  cursor: help;
+}
+
+.speakingBadge {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  animation: speakingBadgePulse 1s infinite ease-in-out;
+  margin-left: 4px;
+}
+
+@keyframes speakingBadgePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Message Content */
+.messageContent {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+/* Message Time */
+.messageTime {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.messageBubble.ai .messageTime {
+  justify-content: flex-start;
+}
+
+.speechIndicator {
+  font-size: 0.7rem;
+}
+
+.languageBadge {
+  font-size: 0.65rem;
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+  padding: 1px 4px;
+  border-radius: 3px;
+  margin-left: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.speakingIndicator {
+  font-size: 0.7rem;
+  color: #00ff00;
+  animation: speakingTextPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes speakingTextPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Live Transcription Overlay - Improved readability */
+.liveTranscription {
+  position: sticky;
+  top: 0;
+  background: rgba(40, 167, 69, 0.12);
+  color: #1f2937;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  z-index: 10;
+  backdrop-filter: blur(5px);
+}
+
+.transcriptionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.transcriptionUser {
+  color: #059669;
+  font-weight: 700;
+}
+
+.transcriptionStatus {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b7280;
+  animation: pulse 2s infinite;
+}
+
+.transcriptionContent {
+  color: #374151;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.4;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 3px solid #10b981;
+}
+
+/* Chat Input Area */
+.chatInputArea {
+  background: white;
+  border-top: 1px solid #e9ecef;
+  padding: 12px 16px;
+}
+
+.chatInputContainer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: #f8f9fa;
+  border-radius: 24px;
+  padding: 8px 12px;
+  border: 1px solid #e9ecef;
+}
+
+.chatInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  resize: none;
+  outline: none;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  padding: 8px 0;
+  max-height: 120px;
+  min-height: 20px;
+}
+
+.chatInput::placeholder {
+  color: #6c757d;
+  font-style: italic;
+}
+
+.chatInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Input Action Buttons */
+.chatInputActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.inputActionBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.inputActionBtn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.inputActionBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.speechBtn.active {
+  background: #dc3545;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+.sendBtn {
+  background: linear-gradient(135deg, #4f7cff 0%, #6b9eff 100%);
+  color: white;
+}
+
+.sendBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3d6ae0 0%, #5a8de0 100%);
+  transform: scale(1.05);
+}
+
+.sendBtn:disabled {
+  background: #ced4da;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Speech Recognition Status */
+.speechStatus {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.speechIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.recordingDot {
+  width: 8px;
+  height: 8px;
+  background: #dc3545;
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scrollbar Styling */
+.chatMessages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatMessages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatMessages::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.chatMessages::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chatMessages {
+    padding: 12px 8px;
+  }
+  
+  .messageBubbleContainer {
+    max-width: 95%;
+  }
+  
+  .chatInputArea {
+    padding: 8px 12px;
+  }
+  
+  .chatInputContainer {
+    padding: 6px 8px;
+  }
+  
+  .inputActionBtn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .chatFeatureContainer {
+    background-color: #1a1a1a;
+  }
+  
+  .chatMessages {
+    background: linear-gradient(to bottom, #1a1a1a, #252525);
+  }
+  
+  .conversationStatusArea {
+    background: rgba(45, 45, 45, 0.95);
+    border-top-color: #404040;
+    border-bottom-color: #404040;
+  }
+  
+  .conversationState {
+    background: rgba(0, 123, 255, 0.1);
+  }
+  
+  .liveTranscription {
+    background: rgba(40, 167, 69, 0.15);
+  }
+  
+  .transcriptionUser {
+    color: #4ade80;
+  }
+  
+  .transcriptionText {
+    color: #e5e7eb;
+  }
+  
+  .statusText {
+    color: #d1d5db;
+  }
+  
+  .chatInputArea {
+    background: #2d2d2d;
+    border-top-color: #404040;
+  }
+  
+  .chatInputContainer {
+    background: #404040;
+    border-color: #555;
+  }
+  
+  .chatInput {
+    color: white;
+  }
+  
+  .chatInput::placeholder {
+    color: #aaa;
+  }
+  
+  .messageBubble.system {
+    background: #404040;
+    color: #e9ecef;
+  }
+}
+
+/* Enhanced Conversation State Indicators - Optimized for status area */
+.conversationState {
+  padding: 8px 12px;
+  background: rgba(0, 123, 255, 0.05);
+  border-left: 3px solid #007bff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin: 0; /* Remove margin since it's in status area */
+}
+
+.liveTranscription {
+  background: rgba(40, 167, 69, 0.08);
+  border-left: 3px solid #28a745;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 0; /* Remove margin since it's in status area */
+  font-size: 0.85rem;
+}
+
+.transcriptionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.transcriptionUser {
+  color: #28a745;
+}
+
+.transcriptionStatus {
+  color: #6c757d;
+  font-size: 0.75rem;
+}
+
+.transcriptionText {
+  color: #495057;
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.stateIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusIcon {
+  font-size: 1.1rem;
+}
+
+.statusText {
+  color: #495057;
+  font-weight: 500;
+}
+
+.listeningState {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #28a745;
+}
+
+.aiSpeakingState {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6f42c1;
+}
+
+.processingState {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffc107;
+}
+
+.inactiveState {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6c757d;
+}
+
+.listeningAnimation {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #28a745;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+.speakingAnimation {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.speakingAnimation::after {
+  content: '';
+  width: 4px;
+  height: 12px;
+  background: #6f42c1;
+  border-radius: 2px;
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+.conversationStats {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 0.8rem;
+}
+
+.statItem {
+  color: #6c757d;
+  background: rgba(108, 117, 125, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { 
+    transform: scaleY(0.6); 
+  }
+  40% { 
+    transform: scaleY(1); 
+  }
+}
+
+/* Status Indicators - Improved visibility */
+.statusIndicator {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(248, 249, 250, 0.9);
+  border: 1px solid #e9ecef;
+}
+
+.activeState {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #059669;
+}
+
+.inactiveState {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+}
+
+.statusIcon {
+  font-size: 1.2rem;
+  animation: micPulse 2s infinite ease-in-out;
+}
+
+.statusText {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.statusDetail {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-left: 4px;
+}
+
+@keyframes micPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}

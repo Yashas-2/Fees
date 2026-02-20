@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* MainContentArea Component Styles */
+
+/* Main Content Container */
+.main-content-area {
+  @apply flex-1  transition-all duration-300 ease-in-out;
+    /* @apply lg:ml-80; */
+ /* Adjust for sidebar width */
+  height: calc(100vh - 3px) !important; /* Adjust for header height */
+  padding: 15px;
+  position: relative;
+  overflow: auto;
+}
+
+/* When sidebar is collapsed, reduce the left margin */
+/* .main-content-area.sidebar-collapsed {
+  @apply lg:ml-20;
+} */
+
+@media (max-width: 1023px) {
+  .main-content-area {
+    margin-left: 0 !important;
+    /* margin-top: 56px !important; */
+    height: calc(100vh - 56px) !important;
+    
+  }
+}
+
+
+
+
+
+/* Resume Template Builder - Full Screen Layout */
+/* .main-content-container .resume-template-builder {
+  margin: -1.5rem -1.5rem -1.5rem -1.5rem;
+  height: calc(100vh - 64px);
+  width: calc(100% + 3rem);
+  position: relative;
+} */
+
+/* Profile component specific styles */
+/* .main-content-container .profile-management {
+
+  margin-right: -1.5rem;
+  margin-left: -1.5rem;
+  padding-left: 1.5rem;
+  width: calc(100% + 3rem);
+} */
+
+/* Overview Styles */
+.overview-content {
+  @apply space-y-6;
+}
+
+.overview-header {
+  @apply mb-8;
+}
+
+.overview-title {
+  @apply text-3xl font-bold text-gray-900 mb-2;
+}
+
+.overview-description {
+  @apply text-gray-600;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+.metric-card {
+  @apply bg-white rounded-lg border p-6 shadow-sm hover:shadow-md transition-shadow;
+}
+
+.metric-card-content {
+  @apply flex items-center justify-between;
+}
+
+.metric-info {
+  @apply flex-1;
+}
+
+.metric-label {
+  @apply text-sm font-medium text-gray-600 mb-1;
+}
+
+.metric-value {
+  @apply text-2xl font-bold text-gray-900 mb-1;
+}
+
+.metric-change {
+  @apply text-sm text-green-600 font-medium;
+}
+
+.metric-icon {
+  @apply h-8 w-8 text-blue-600;
+}
+
+/* Activities Card */
+.activities-card {
+  @apply bg-white rounded-lg border shadow-sm;
+}
+
+.activities-header {
+  @apply p-6 border-b border-gray-200;
+}
+
+.activities-title {
+  @apply text-lg font-semibold text-gray-900;
+}
+
+.activities-content {
+  @apply p-6;
+}
+
+.activities-list {
+  @apply space-y-4;
+}
+
+.activity-item {
+  @apply flex items-start space-x-3;
+}
+
+.activity-indicator {
+  @apply w-2 h-2 rounded-full mt-2;
+}
+
+.activity-indicator.activity-success {
+  @apply bg-green-500;
+}
+
+.activity-indicator.activity-warning {
+  @apply bg-yellow-500;
+}
+
+.activity-indicator.activity-info {
+  @apply bg-blue-500;
+}
+
+.activity-details {
+  @apply flex-1;
+}
+
+.activity-action {
+  @apply text-sm font-medium text-gray-900 mb-1;
+}
+
+.activity-description {
+  @apply text-sm text-gray-600 mb-1;
+}
+
+.activity-time {
+  @apply text-xs text-gray-500;
+}
+
+/* Placeholder Component */
+.placeholder-component {
+  @apply flex items-center justify-center min-h-96 p-6;
+}
+
+.placeholder-content {
+  @apply text-center max-w-md;
+}
+
+.placeholder-title {
+  @apply text-2xl font-bold text-gray-900 mb-3;
+}
+
+.placeholder-description {
+  @apply text-gray-600 mb-4;
+}
+
+.placeholder-badge {
+  @apply inline-block px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full;
+}
+
+/* Responsive Design */
+@media (max-width: 1023px) {
+
+
+
+
+  .metrics-grid {
+    @apply grid-cols-1 md:grid-cols-2;
+  }
+
+  .overview-title {
+    @apply text-2xl;
+  }
+}
+
+@media (max-width: 768px) {
+  .metrics-grid {
+    @apply grid-cols-1;
+  }
+
+  .metric-card {
+    @apply p-4;
+  }
+
+  .activities-card {
+    @apply rounded-lg;
+  }
+
+  .activities-header,
+  .activities-content {
+    @apply p-4;
+  }
+}
+
+/* Content Area Animations */
+.main-content-area {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+/* Loading States */
+.content-loading {
+  @apply flex items-center justify-center min-h-96;
+}
+
+.content-loading-spinner {
+  @apply w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin;
+}
+
+/* Error States */
+.content-error {
+  @apply flex items-center justify-center min-h-96 p-6;
+}
+
+.content-error-content {
+  @apply text-center max-w-md;
+}
+
+.content-error-title {
+  @apply text-xl font-semibold text-red-600 mb-2;
+}
+
+.content-error-description {
+  @apply text-gray-600 mb-4;
+}
+
+.content-error-button {
+  @apply px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors;
+}
+
+/* Focus States */
+.metric-card:focus-within {
+  @apply ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Hover Effects */
+.metric-card:hover .metric-icon {
+  @apply text-blue-700;
+}
+
+.activity-item:hover {
+  @apply bg-gray-50 -mx-3 px-3 py-2 rounded-md;
+}
+
+/* Print Styles */
+@media print {
+  .main-content-area {
+    @apply ml-0 pt-0;
+  }
+
+  .main-content-container {
+    @apply p-0;
+  }
+
+  .activities-card,
+  .metric-card {
+    @apply shadow-none border border-gray-300;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .metric-card {
+    @apply border-2 border-gray-900;
+  }
+
+  .activities-card {
+    @apply border-2 border-gray-900;
+  }
+
+  .placeholder-badge {
+    @apply bg-blue-600 text-white;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .main-content-area,
+  .metric-card,
+  .activity-item {
+    @apply transition-none;
+  }
+}

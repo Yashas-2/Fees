@@ -1,0 +1,693 @@
+/* TopBar Container */
+.topbar-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background-color: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+  
+  /* Professional Typography */
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+}
+
+/* Left Section */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.topbar-logo:hover {
+  background-color: hsl(var(--muted));
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: hsl(var(--primary));
+  border-radius: 6px;
+  color: hsl(var(--primary-foreground));
+}
+
+.logo-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  font-family: 'Roboto', sans-serif;
+  letter-spacing: -0.5px;
+}
+
+/* Timer next to logo - highlighted and dark */
+.meeting-timer {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Roboto', monospace;
+  color: hsl(var(--foreground));
+  letter-spacing: 0.5px;
+  background: hsl(var(--primary) / 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  min-width: auto;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 4px;
+}
+
+/* Desktop navigation - show all features */
+.desktop-nav {
+  display: flex;
+  gap: 4px;
+}
+
+/* Mobile navigation - show only essential features */
+.mobile-nav {
+  display: none;
+  gap: 4px;
+}
+
+.nav-button {
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: fit-content;
+  height: 40px;
+  position: relative;
+}
+
+.nav-button:hover {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-button:hover .nav-icon svg,
+.nav-button:hover .nav-label {
+  color: hsl(var(--foreground));
+}
+
+.nav-button.active {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground)) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-button.active .nav-icon svg,
+.nav-button.active .nav-label {
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+/* .nav-button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 3px;
+  background-color: hsl(var(--primary-foreground));
+  border-radius: 2px;
+} */
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.nav-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+}
+
+.nav-label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+}
+
+/* Center Section */
+.topbar-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Global Speech Recognition Status Indicator - Removed green styling */
+.speech-status-indicator {
+  display: none; /* Hide the green notification bar completely */
+}
+
+.speech-icon {
+  font-size: 16px;
+  animation: micPulse 1.5s infinite ease-in-out;
+}
+
+.speech-status {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.live-transcript {
+  font-style: italic;
+  opacity: 0.9;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+@keyframes speechPulse {
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8; 
+    transform: scale(1.02);
+  }
+}
+
+@keyframes micPulse {
+  0%, 100% { 
+    transform: scale(1);
+  }
+  50% { 
+    transform: scale(1.1);
+  }
+}
+
+/* Session Information */
+.session-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  background-color: hsl(var(--muted));
+  border-radius: 8px;
+  border: 1px solid hsl(var(--border));
+  min-width: 200px;
+}
+
+.session-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  text-align: center;
+}
+
+.session-mode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.mode-indicator {
+  font-size: 16px;
+}
+
+.mode-indicator.meeting {
+  filter: grayscale(0.3);
+}
+
+.mode-indicator.connectAI {
+  filter: none;
+}
+
+.mode-text {
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
+.ai-status {
+  padding: 2px 6px;
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.ai-status.active {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.session-id {
+  font-size: 10px;
+  color: hsl(var(--muted-foreground));
+  font-family: monospace;
+}
+
+.meeting-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background-color: hsl(var(--muted));
+  border-radius: 20px;
+  border: 1px solid hsl(var(--border));
+  min-width: 120px;
+  justify-content: center;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  animation: pulse-green 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.status-text {
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Roboto', sans-serif;
+  color: hsl(var(--foreground));
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+}
+
+.meeting-time {
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Roboto', monospace;
+  color: hsl(var(--foreground));
+  letter-spacing: 0.5px;
+  background-color: hsl(var(--background));
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid hsl(var(--border));
+  min-width: 60px;
+  text-align: center;
+}
+
+/* Right Section */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme Toggle - Desktop */
+.theme-toggle-desktop {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: hsl(var(--muted));
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  border: 1px solid hsl(var(--border));
+}
+
+.theme-toggle-desktop:hover {
+  background-color: hsl(var(--accent));
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+}
+
+.control-features {
+  display: flex;
+  gap: 8px;
+}
+
+.control-feature-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: hsl(var(--muted));
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  border: 1px solid hsl(var(--border));
+  position: relative;
+}
+
+.control-feature-btn:hover {
+  background-color: hsl(var(--accent));
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.control-feature-btn.active {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
+}
+
+.control-feature-btn.inactive {
+  background-color: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+  border-color: hsl(var(--destructive));
+}
+
+.control-feature-btn.inactive:hover {
+  background-color: hsl(var(--destructive));
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.control-feature-btn.danger {
+  background-color: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+  border-color: hsl(var(--destructive));
+}
+
+.control-feature-btn.danger:hover {
+  background-color: hsl(var(--destructive));
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.control-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: hsl(var(--muted));
+  border-radius: 8px;
+  cursor: pointer;
+  display: none; /* Hidden by default, shown on mobile */
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  border: 1px solid hsl(var(--border));
+}
+
+.mobile-menu-btn:hover {
+  background-color: hsl(var(--accent));
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hamburger-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+  color: hsl(var(--foreground));
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--primary-foreground));
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid hsl(var(--border));
+}
+
+.user-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.user-avatar svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .topbar-container {
+    padding: 0 16px;
+  }
+
+  .topbar-left {
+    gap: 12px;
+  }
+
+  .topbar-nav {
+    display: flex; /* Show nav container */
+    gap: 4px;
+  }
+
+  /* Hide desktop nav, show mobile nav */
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: flex;
+    gap: 4px;
+  }
+
+  .logo-text {
+    display: none; /* Hide ConnectAI text on mobile to save space */
+  }
+
+  .meeting-timer {
+    font-size: 14px;
+  }
+
+  .meeting-status {
+    padding: 4px 8px;
+    gap: 6px;
+    min-width: 100px;
+  }
+
+  .status-text {
+    display: none;
+  }
+
+  .meeting-time {
+    font-size: 14px;
+    padding: 2px 6px;
+    min-width: 50px;
+  }
+
+  .meeting-time {
+    font-size: 13px;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  /* Hide theme toggle on mobile, keep controls and mobile menu */
+  .theme-toggle-desktop {
+    display: none;
+  }
+
+  .control-features {
+    display: flex; /* Keep video/mic/share/leave controls visible */
+  }
+
+  .mobile-menu-btn {
+    display: flex; /* Show mobile menu button */
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  /* Ensure nav buttons are properly hidden on mobile */
+  /* .nav-button.active::after {
+    display: none;
+  } */
+}
+
+@media (max-width: 480px) {
+  .topbar-container {
+    padding: 0 12px;
+  }
+
+  .topbar-left {
+    gap: 8px;
+  }
+
+  .topbar-center {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .logo-text {
+    display: none; /* Keep hidden on small mobile too */
+  }
+
+  .meeting-timer {
+    font-size: 12px;
+  }
+
+  .meeting-time {
+    font-size: 12px;
+    padding: 2px 4px;
+    min-width: 45px;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hamburger-icon {
+    font-size: 16px;
+  }
+
+  .control-feature-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .control-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Larger screens - show more controls */
+@media (min-width: 1024px) {
+  .topbar-right {
+    gap: 16px;
+  }
+
+  .control-features {
+    gap: 10px;
+  }
+
+  .theme-toggle-desktop,
+  .control-feature-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .theme-icon svg,
+  .control-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .logo-text {
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .meeting-timer {
+    font-size: 18px;
+  }
+}

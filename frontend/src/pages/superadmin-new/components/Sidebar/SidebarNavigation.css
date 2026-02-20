@@ -1,0 +1,595 @@
+@import "tailwindcss";
+
+/* SidebarNavigation Component Styles - Enhanced Professional Design */
+
+/* Mobile Overlay */
+.sidebar-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 z-30 ;
+  width: 100vw !important;
+  height: 100vh !important;
+  top: 0 !important;
+  left: 0 !important;
+  cursor: pointer;
+}
+
+/* Logout Button */
+.sidebar-logout-btn {
+  @apply w-full flex items-center justify-center gap-3 px-4 py-1.5 text-gray-900 hover:text-white hover:bg-red-500 rounded-lg transition-all duration-200;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Mobile Header */
+/* .mobile-header {
+  @apply fixed top-0 left-0 right-0 lg:hidden bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shadow-md;
+ 
+} */
+
+@media(max-width: 1024) {
+  .mobile-header {
+    display: block;
+    z-index: 29;
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+  }
+}
+
+
+.mobile-menu-btn {
+  @apply p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all duration-200;
+}
+
+.mobile-header-brand {
+  @apply flex items-center space-x-2;
+}
+
+.mobile-header-title {
+  @apply text-lg font-semibold text-gray-900;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.mobile-logout-btn {
+  @apply p-2 rounded-lg text-gray-800 hover:text-red-600 hover:bg-red-50 transition-all duration-200;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 500;
+}
+
+/* Sidebar Container */
+.sidebar {
+  @apply fixed left-0 top-0 z-40 h-screen bg-white border-r border-gray-200 shadow-xl flex flex-col transition-all duration-300 ease-in-out;
+  @apply -translate-x-full lg:translate-x-0 lg:w-80 w-80;
+}
+
+.sidebar.sidebar-open {
+  @apply translate-x-0;
+  z-index: 50;
+}
+
+.sidebar.sidebar-collapsed {
+  /* @apply lg:w-25; */
+  width:5.5rem;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+  @apply flex items-center justify-between p-4 border-b border-gray-200 bg-gradient-to-r from-blue-600 via-blue-700 to-purple-600 min-h-[80px];
+}
+
+
+
+.sidebar.sidebar-collapsed .sidebar-header {
+  @apply  justify-center;
+}
+
+.sidebar-header-content {
+  @apply flex items-center space-x-3 flex-1;
+}
+
+.sidebar.sidebar-collapsed .sidebar-header-content {
+  @apply justify-center space-x-0;
+
+}
+
+.sidebar-avatar {
+  @apply w-10 h-10  rounded-full flex items-center justify-center shadow-lg;
+}
+
+.sidebar-profile {
+  max-width: 160px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* Important for ellipsis */
+  position: relative;
+}
+
+.sidebar-profile-name {
+  @apply text-white font-semibold text-sm leading-5;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-profile-role {
+  @apply text-blue-100 text-xs leading-4;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.sidebar-header-actions {
+  @apply flex items-center space-x-2;
+}
+
+.sidebar-collapse-btn {
+  @apply hidden lg:flex items-center justify-center w-8 h-8 text-white hover:text-blue-200 hover:bg-blue-700 rounded-lg transition-all duration-200;
+}
+
+.sidebar.sidebar-collapsed .sidebar-collapse-btn {
+  @apply bg-blue-500 hover:bg-blue-400 shadow-lg;
+}
+
+.sidebar-close-btn {
+  @apply lg:hidden flex items-center justify-center w-8 h-8 text-white hover:text-blue-200 hover:bg-blue-700 rounded-lg transition-all duration-200;
+}
+
+/* Sidebar Footer - Fixed at bottom */
+.sidebar-footer {
+  @apply p-4 border-t border-gray-200 bg-gray-50 flex-shrink-0;
+}
+
+.sidebar.sidebar-collapsed .sidebar-footer {
+  @apply px-2;
+}
+
+.sidebar-logout-btn {
+  @apply w-full flex items-center justify-center gap-3 px-4 py-2 text-gray-800 hover:text-white hover:bg-red-500 rounded-lg transition-all duration-200;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.sidebar.sidebar-collapsed .sidebar-logout-btn {
+  @apply justify-center gap-0 px-2 py-1.5;
+  font-size: 15px;
+}
+
+/* Sidebar Content - Scrollable Navigation Area */
+.sidebar-content {
+  @apply flex-1 overflow-hidden flex flex-col;
+}
+
+/* Navigation */
+.sidebar-nav {
+  @apply flex-1 overflow-x-auto py-2 px-3;
+}
+
+/* .sidebar.sidebar-collapsed .sidebar-nav {
+  @apply px-2;
+} */
+
+.nav-item-container {
+  @apply w-full mb-1;
+}
+
+/* Sidebar Separator */
+/* .sidebar-separator {
+  @apply h-px bg-gray-200 mx-4 my-2;
+} */
+
+.sidebar.sidebar-collapsed .sidebar-separator {
+  @apply mx-2;
+}
+
+/* Navigation Items */
+.nav-item {
+  @apply w-full flex items-center justify-between px-4 py-3 text-left text-sm transition-all duration-200 rounded-lg;
+  @apply text-gray-900 hover:bg-blue-50 hover:text-blue-700;
+  position: relative;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nav-item.nav-item-active {
+  @apply bg-blue-600 text-white shadow-md;
+  /* background: linear-gradient(135deg, rgb(37 99 235) 0%, rgb(59 130 246) 100%); */
+}
+
+.nav-item.nav-item-collapsed {
+  @apply px-3 py-4 justify-center;
+}
+
+.nav-item-content {
+  @apply flex items-center gap-3;
+}
+
+.nav-item-content.nav-item-content-collapsed {
+  @apply justify-center gap-0;
+}
+
+.nav-item-label {
+  @apply font-medium text-sm;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nav-item-chevron {
+  @apply w-4 h-4 text-gray-400 transition-all duration-200;
+}
+
+.nav-item:hover .nav-item-chevron {
+  @apply text-blue-600;
+}
+
+.nav-item.nav-item-active .nav-item-chevron {
+  @apply text-white;
+}
+
+/* Submenu */
+.nav-submenu {
+  @apply bg-gray-50 rounded-lg mt-1 overflow-hidden;
+  border: 1px solid rgb(229 231 235);
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 400px;
+  }
+}
+
+.nav-subitem {
+  @apply w-full flex items-center gap-3 px-6 py-3 text-left text-sm transition-all duration-200 relative;
+  @apply text-gray-800 hover:bg-blue-50 hover:text-blue-700;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.nav-subitem:first-child {
+  @apply pt-4;
+}
+
+.nav-subitem:last-child {
+  @apply pb-4;
+}
+
+.nav-subitem.nav-subitem-active {
+  @apply bg-blue-600 text-white font-medium shadow-sm;
+  background: linear-gradient(135deg, rgb(37 99 235) 0%, rgb(59 130 246) 100%);
+}
+
+.nav-subitem.nav-subitem-active::before {
+  content: "";
+  @apply absolute left-0 top-0 bottom-0 w-1 bg-blue-300 rounded-r-full;
+}
+
+.nav-subitem-label {
+  @apply font-medium text-sm;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Enhanced Hover Effects - Reduced to prevent flickering */
+.nav-item:hover:not(.nav-item-active) {
+  @apply shadow-sm;
+}
+
+.nav-item.nav-item-active:hover {
+  @apply shadow-lg;
+}
+
+.nav-item.nav-item-collapsed:hover {
+  @apply shadow-md;
+}
+
+.nav-subitem:hover:not(.nav-subitem-active) {
+  @apply shadow-sm;
+}
+
+.nav-subitem.nav-subitem-active:hover {
+  @apply shadow-md;
+}
+
+/* Tooltip for collapsed state */
+.sidebar.sidebar-collapsed .nav-item[title] {
+  @apply relative;
+}
+
+.sidebar.sidebar-collapsed .nav-item[title]:hover::after {
+  content: attr(title);
+  @apply absolute left-full ml-3 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg whitespace-nowrap z-50;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar.sidebar-collapsed .nav-item[title]:hover::before {
+  content: "";
+  @apply absolute left-full ml-2 w-0 h-0 z-50;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 6px solid rgb(17 24 39);
+}
+
+/* Active State Enhancements */
+.nav-item.nav-item-active::before {
+  content: "";
+  @apply absolute left-0 top-1/2 w-1 h-8 bg-white rounded-r-full;
+  transform: translateY(-50%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.nav-item.nav-item-collapsed.nav-item-active::before {
+  @apply left-1/2 top-0 w-8 h-1 bg-white rounded-b-full;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+/* Focus States */
+.nav-item:focus,
+.nav-subitem:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-white;
+}
+
+.mobile-menu-btn:focus,
+.mobile-logout-btn:focus,
+.sidebar-collapse-btn:focus,
+.sidebar-close-btn:focus,
+.sidebar-logout-btn:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Collapsed State Specific Styles */
+.sidebar.sidebar-collapsed .nav-item {
+  @apply px-3 py-3 justify-center;
+}
+
+.sidebar.sidebar-collapsed .nav-item-content {
+  @apply justify-center;
+}
+
+.sidebar.sidebar-collapsed .sidebar-profile,
+.sidebar.sidebar-collapsed .nav-item-label,
+.sidebar.sidebar-collapsed .nav-item-chevron,
+.sidebar.sidebar-collapsed .nav-submenu {
+  @apply hidden;
+}
+
+.sidebar.sidebar-collapsed .sidebar-nav {
+  @apply py-4 px-2;
+}
+
+.sidebar.sidebar-collapsed .sidebar-logout-btn span {
+  @apply hidden;
+}
+
+/* Responsive Design */
+@media (max-width: 1023px) {
+  .sidebar {
+    @apply w-80;
+    margin-top: -56px;
+  }
+
+  .nav-item {
+    @apply px-4 py-3;
+  }
+
+  .nav-item-content {
+    @apply gap-3;
+  }
+}
+
+/* Animations and Transitions */
+.sidebar {
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-subitem {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item-chevron {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced Visual Polish */
+.sidebar::after {
+  content: "";
+  @apply absolute top-0 right-0 w-px h-full bg-gradient-to-b from-gray-200 via-gray-300 to-gray-200;
+}
+
+.nav-item:active {
+  @apply transform scale-95;
+}
+
+.nav-subitem:active {
+  @apply transform scale-95;
+}
+
+/* Custom Scrollbar */
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Icon Enhancement for Collapsed State */
+.sidebar.sidebar-collapsed .nav-item .nav-item-content > svg {
+  @apply w-5 h-5;
+}
+
+/* Expand Arrow Animation */
+.sidebar-collapse-btn svg {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar.sidebar-collapsed .sidebar-collapse-btn svg {
+  transform: rotate(180deg);
+}
+
+/* Responsive Design */
+@media (max-width: 1023px) {
+  .sidebar-header {
+    position: absolute;
+    width: 100.11%;
+  }
+  .sidebar-nav{
+    margin-top: 83px;
+  }
+
+ 
+}
+
+/* === Sidebar Container === */
+.sidebar {
+  @apply fixed left-0 top-0 z-40 h-screen bg-white dark:bg-gray-950 
+  border-r border-gray-200 dark:border-gray-800 shadow-xl 
+  flex flex-col transition-all duration-300 ease-in-out;
+  @apply -translate-x-full lg:translate-x-0 lg:w-80 w-80;
+}
+
+/* === Header === */
+.sidebar-header {
+  @apply flex items-center justify-between p-4 
+  bg-gradient-to-r from-blue-600 via-blue-700 to-purple-600 
+  border-b border-gray-200 dark:border-gray-700;
+}
+
+.sidebar-avatar {
+  @apply w-10 h-10 dark:bg-gray-900 
+  rounded-full flex items-center justify-center shadow-lg;
+}
+
+.sidebar-profile-name {
+  @apply text-white dark:text-blue-100 font-semibold text-sm truncate;
+}
+
+.sidebar-profile-role {
+  @apply text-blue-100 dark:text-blue-200 text-xs truncate;
+}
+
+/* === Content === */
+.sidebar-content {
+  @apply flex-1 overflow-hidden flex flex-col 
+  bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100;
+}
+
+.sidebar-nav {
+  @apply flex-1 overflow-y-auto py-2 px-3 
+  bg-white dark:bg-gray-900;
+}
+
+/* === Navigation Items === */
+.nav-item {
+  @apply w-full flex items-center justify-between px-4 py-3 text-left text-sm 
+  rounded-lg transition-all duration-200
+  text-gray-900 dark:text-gray-200 
+  hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-700 dark:hover:text-blue-400;
+}
+
+.nav-item.nav-item-active {
+  @apply bg-blue-600 text-white shadow-md dark:shadow-blue-900/40;
+}
+
+.nav-item-chevron {
+  @apply w-4 h-4 text-gray-400 dark:text-gray-500;
+}
+
+/* === Submenu === */
+.nav-submenu {
+  @apply bg-gray-50 dark:bg-gray-900 rounded-lg mt-1 overflow-hidden 
+  border border-gray-200 dark:border-gray-700;
+}
+
+.nav-subitem {
+  @apply w-full flex items-center gap-3 px-6 py-3 text-sm text-gray-800 dark:text-gray-300 
+  hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-700 dark:hover:text-blue-400;
+}
+
+.nav-subitem.nav-subitem-active {
+  @apply bg-blue-600 text-white shadow-sm dark:shadow-blue-900/40;
+}
+
+/* === Footer / Logout Section === */
+.sidebar-footer {
+  @apply p-4 border-t border-gray-200 dark:border-gray-800 
+  bg-gray-50 dark:bg-gray-900 flex-shrink-0;
+}
+
+.sidebar-logout-btn {
+  @apply w-full flex items-center justify-center gap-3 px-4 py-2 
+  text-gray-800 dark:text-gray-200 
+  hover:text-white hover:bg-red-500 
+  rounded-lg transition-all duration-200;
+}
+
+/* === Buttons === */
+
+/* === Scrollbar === */
+.sidebar-nav::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-900;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-700 rounded-full;
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-600;
+}
+
+/* === Overlay === */
+.sidebar-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 z-30 cursor-pointer;
+}
+
+/* === Tooltip for collapsed mode === */
+.sidebar.sidebar-collapsed .nav-item[title]:hover::after {
+  @apply bg-gray-900 dark:bg-gray-800 text-white dark:text-gray-100;
+}

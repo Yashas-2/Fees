@@ -1,0 +1,182 @@
+/* AudioManager Styles */
+.audio-manager {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+
+/* Audio Error Display */
+.audio-error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin-right: 6px;
+}
+
+.error-text {
+  font-size: 10px;
+  color: #dc2626;
+  font-weight: 500;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Audio Visualizer */
+.audio-visualizer {
+  width: 4px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.audio-level-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: height 0.1s ease-out;
+  border-radius: 2px;
+  min-height: 2px;
+}
+
+/* Status Indicators */
+.audio-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mic-icon {
+  transition: all 0.2s ease;
+  color: white;
+}
+
+.mic-icon.speaking {
+  color: #22c55e;
+  filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.5));
+  animation: speaking-pulse 1s ease-in-out infinite;
+}
+
+.mic-icon.muted {
+  color: #ef4444;
+  opacity: 0.8;
+}
+
+.mic-icon.error {
+  color: #ef4444;
+  animation: error-blink 1s ease-in-out infinite;
+}
+
+.listening-indicator {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.listening-indicator.active {
+  color: #22c55e;
+  animation: listening-blink 2s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes speaking-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.5));
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.8));
+  }
+}
+
+@keyframes listening-blink {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes error-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .audio-manager {
+    gap: 6px;
+  }
+  
+  .audio-visualizer {
+    width: 3px;
+    height: 20px;
+  }
+  
+  .listening-indicator {
+    font-size: 9px;
+  }
+  
+  .mic-icon {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .error-text {
+    font-size: 9px;
+    max-width: 100px;
+  }
+}
+
+/* Dark/Light Theme Support */
+[data-theme="light"] .audio-visualizer {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .listening-indicator {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="light"] .listening-indicator.active {
+  color: #16a34a;
+}
+
+[data-theme="light"] .mic-icon {
+  color: #374151;
+}
+
+[data-theme="light"] .mic-icon.speaking {
+  color: #16a34a;
+  filter: drop-shadow(0 0 4px rgba(22, 163, 74, 0.5));
+}
+
+[data-theme="light"] .mic-icon.muted {
+  color: #dc2626;
+}
+
+[data-theme="light"] .mic-icon.error {
+  color: #dc2626;
+}
+
+[data-theme="light"] .audio-error {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.15);
+}
